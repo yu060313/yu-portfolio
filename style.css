@@ -1,0 +1,3648 @@
+
+/* =========================
+   yu. — My Creative Archive
+   ========================= */
+
+
+/* 01｜基本設定 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #191B20;
+    --gray: #30343C;
+    --white: #F0EFEA;
+    --pink: #E6BDD0;
+    --green: #A9B69D;
+    --muted: #B8BCC6;
+    --line: #45474D;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--white);
+    font-family: Arial, "PingFang TC",
+                 "Microsoft JhengHei", sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: all .3s ease;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+::selection {
+    background-color: var(--pink);
+    color: var(--background);
+}
+
+
+/* 02｜上方導覽列 */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--background);
+    border-bottom: 1px solid var(--line);
+}
+
+nav {
+    width: 90%;
+    max-width: 1400px;
+    min-height: 75px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: bold;
+    letter-spacing: -2px;
+}
+
+.logo:hover {
+    color: var(--pink);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 30px;
+}
+
+nav ul li {
+    position: relative;
+}
+
+nav ul li a {
+    display: block;
+    padding: 22px 0;
+    font-size: 13px;
+    text-transform: lowercase;
+    letter-spacing: 1px;
+}
+
+nav ul li a:hover {
+    color: var(--pink);
+}
+
+
+/* 03｜作品下拉選單 */
+
+nav ul li ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 210px;
+    padding: 12px;
+    background-color: var(--gray);
+    border: 1px solid var(--line);
+}
+
+nav ul li:hover ul,
+nav ul li:focus-within ul {
+    display: block;
+}
+
+nav ul li ul li a {
+    padding: 12px 15px;
+}
+
+nav ul li ul li a:hover {
+    background-color: var(--background);
+    color: var(--pink);
+}
+
+
+/* 04｜首頁主視覺 */
+
+.hero {
+    position: relative;
+    min-height: 82vh;
+    padding: 100px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+
+    background-image:
+        radial-gradient(
+            circle at 15% 20%,
+            #F0EFEA 0.7px,
+            transparent 1.5px
+        ),
+        radial-gradient(
+            circle at 75% 65%,
+            #B8BCC6 0.7px,
+            transparent 1.5px
+        );
+
+    background-size: 240px 220px,
+                     310px 290px;
+}
+
+.hero-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.slogan {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(60px, 10vw, 150px);
+    font-weight: normal;
+    line-height: 1.05;
+    letter-spacing: -3px;
+}
+
+.hero-text {
+    color: var(--muted);
+    margin-top: 30px;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+
+/* 右側星星裝飾 */
+
+.hero::after {
+    content: "✧";
+    position: absolute;
+    right: 12%;
+    top: 25%;
+    color: var(--pink);
+    font-size: 100px;
+    pointer-events: none;
+}
+
+.entrance {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 12px 25px;
+    border: 1px solid var(--white);
+    border-radius: 50px;
+    font-size: 13px;
+}
+
+.entrance:hover {
+    background-color: var(--pink);
+    border-color: var(--pink);
+    color: var(--background);
+}
+
+
+/* 05｜共用區塊設定 */
+
+.about,
+.works,
+.contact-preview {
+    width: 84%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 0;
+    border-top: 1px solid var(--line);
+}
+
+.section-label {
+    color: var(--pink);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+
+.section-title {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 6vw, 76px);
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.section-description {
+    color: var(--muted);
+    margin-bottom: 50px;
+}
+
+
+/* 06｜個人自我介紹 */
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.profile-photo {
+    position: relative;
+    background-color: var(--gray);
+    border: 1px solid var(--line);
+    padding: 12px;
+}
+
+.profile-photo::after {
+    content: "♡";
+    position: absolute;
+    right: -18px;
+    top: -30px;
+    color: var(--pink);
+    font-size: 65px;
+    transform: rotate(15deg);
+    pointer-events: none;
+}
+
+.profile-photo img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+
+/* 個人照片預留框 */
+
+.photo-placeholder {
+    aspect-ratio: 3 / 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    border: 1px dashed #60636A;
+}
+
+.photo-placeholder span {
+    color: var(--pink);
+    font-size: 50px;
+}
+
+.photo-placeholder p {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.photo-placeholder small {
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.small-title {
+    color: var(--pink);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.about-text h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 65px);
+    font-weight: normal;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.about-text h3 {
+    font-size: 18px;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.about-text .school {
+    color: var(--green);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.about-text p {
+    margin-bottom: 15px;
+}
+
+
+/* 個人興趣標籤 */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.tags span {
+    border: 1px solid var(--line);
+    border-radius: 50px;
+    padding: 5px 13px;
+    font-size: 11px;
+    color: var(--muted);
+    transition: all .3s;
+}
+
+.tags span:hover {
+    background-color: var(--pink);
+    color: var(--background);
+}
+
+
+/* 07｜首頁作品分類排版 */
+
+.works-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px 35px;
+}
+
+.work-card {
+    display: block;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--line);
+}
+
+.work-image {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background-color: var(--gray);
+    border: 1px solid var(--line);
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    transition: all .4s ease;
+}
+
+.work-image span {
+    font-family: Georgia, serif;
+    font-size: 65px;
+    color: var(--muted);
+    font-weight: normal;
+}
+
+.work-image p {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+.work-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.work-card:hover .work-image {
+    border-color: var(--pink);
+}
+
+.work-card:hover .work-image img {
+    transform: scale(1.05);
+}
+
+.work-card:hover .work-image span {
+    color: var(--pink);
+}
+
+.work-info {
+    position: relative;
+    padding-top: 20px;
+    padding-right: 35px;
+}
+
+.work-info h3 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+    text-transform: lowercase;
+}
+
+.work-info p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.arrow {
+    position: absolute;
+    right: 0;
+    top: 20px;
+    font-size: 28px;
+    transition: all .3s;
+}
+
+.work-card:hover .arrow {
+    color: var(--pink);
+    transform: translate(4px, -4px);
+}
+
+.work-card:hover h3 {
+    color: var(--pink);
+}
+
+.work-description {
+    margin-top: 15px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* 08｜聯絡資訊入口 */
+
+.contact-preview {
+    text-align: center;
+    padding: 100px 0;
+}
+
+.contact-preview h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 6vw, 70px);
+    font-weight: normal;
+    color: var(--pink);
+    line-height: 1.2;
+}
+
+.contact-preview p {
+    color: var(--muted);
+    margin: 25px 0;
+}
+
+.contact-button {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 1px solid var(--pink);
+    border-radius: 50px;
+    font-size: 13px;
+}
+
+.contact-button:hover {
+    background-color: var(--pink);
+    color: var(--background);
+}
+
+
+/* 09｜返回按鈕 */
+
+.back-area {
+    text-align: center;
+    padding: 30px;
+}
+
+.back-button {
+    display: inline-block;
+    border: 1px solid var(--line);
+    border-radius: 50px;
+    padding: 10px 25px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.back-button:hover {
+    background-color: var(--white);
+    color: var(--background);
+}
+
+
+/* 10｜作品子頁面共用樣式 */
+
+.banner {
+    min-height: 40vh;
+    padding: 80px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid var(--line);
+}
+
+.title {
+    font-family: Georgia, serif;
+    font-size: clamp(45px, 8vw, 100px);
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.container {
+    width: 84%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 0;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+}
+
+.gallery-img {
+    overflow: hidden;
+}
+
+.gallery-img img {
+    width: 100%;
+    transition: all .4s;
+}
+
+.gallery-img img:hover {
+    opacity: .8;
+}
+
+.text {
+    padding: 15px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* 11｜網站頁尾 */
+
+footer {
+    text-align: center;
+    padding: 50px 20px;
+    border-top: 1px solid var(--line);
+}
+
+footer h3 {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    color: var(--green);
+}
+
+footer p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.copyright {
+    margin-top: 15px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* 12｜首頁手機版與平板版 */
+
+@media screen and (max-width: 768px) {
+
+    nav {
+        width: 92%;
+        flex-wrap: wrap;
+        padding-top: 10px;
+    }
+
+    .logo {
+        font-size: 28px;
+    }
+
+    nav ul {
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    nav ul li a {
+        font-size: 11px;
+        padding: 15px 0;
+    }
+
+    .hero {
+        min-height: 70vh;
+        padding: 70px 8%;
+    }
+
+    .hero::after {
+        font-size: 45px;
+        top: 12%;
+        right: 8%;
+    }
+
+    .slogan {
+        font-size: clamp(40px, 10vw, 75px);
+        letter-spacing: -2px;
+    }
+
+    .about,
+    .works,
+    .contact-preview {
+        width: 86%;
+        padding: 60px 0;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .profile-photo {
+        width: 75%;
+        margin: auto;
+    }
+
+    .works-grid,
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .work-info h3 {
+        font-size: 26px;
+    }
+
+}
+
+
+/* =========================
+   13｜作品子頁面延伸設計
+   ========================= */
+
+
+/* 子頁面主視覺 */
+
+.project-banner {
+    position: relative;
+    min-height: 55vh;
+    overflow: hidden;
+
+    background-image:
+        radial-gradient(
+            circle at 20% 30%,
+            #F0EFEA 0.7px,
+            transparent 1.5px
+        ),
+        radial-gradient(
+            circle at 80% 60%,
+            #B8BCC6 0.7px,
+            transparent 1.5px
+        );
+
+    background-size: 230px 210px,
+                     310px 290px;
+}
+
+.project-banner .title {
+    font-size: clamp(55px, 12vw, 150px);
+    letter-spacing: -3px;
+}
+
+.project-banner::after {
+    content: "✧";
+    position: absolute;
+    right: 12%;
+    top: 20%;
+    color: var(--pink);
+    font-size: 100px;
+    pointer-events: none;
+}
+
+.project-subtitle {
+    color: var(--green);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-top: 20px;
+}
+
+.banner-description {
+    color: var(--muted);
+    margin-top: 25px;
+    line-height: 2;
+}
+
+.project-banner .entrance {
+    align-self: flex-start;
+}
+
+
+/* 作品區標題 */
+
+.project-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.project-heading .section-label {
+    margin-bottom: 0;
+}
+
+.project-count {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+
+/* 單一作品排版 */
+/* 已調整作品之間的上下間距 */
+
+.project-item {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 50px;
+    padding: 60px 0 80px;
+    margin-bottom: 50px;
+    border-bottom: 1px solid var(--line);
+}
+
+
+/* 偶數作品左右交換 */
+
+.project-item:nth-of-type(even) .project-cover {
+    order: 2;
+}
+
+.project-item:nth-of-type(even) .project-detail {
+    order: 1;
+}
+
+
+/* 作品圖片 */
+
+.project-cover {
+    position: relative;
+    background-color: var(--gray);
+    border: 1px solid var(--line);
+    padding: 10px;
+    overflow: hidden;
+    transition: all .4s ease;
+}
+
+.project-cover:hover {
+    border-color: var(--pink);
+}
+
+.project-cover img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.project-cover:hover img {
+    transform: scale(1.03);
+}
+
+
+/* 作品照片預留框 */
+
+.project-placeholder {
+    aspect-ratio: 4 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed #60636A;
+    color: var(--muted);
+}
+
+.project-placeholder span {
+    font-family: Georgia, serif;
+    font-size: 65px;
+    transition: color .3s ease;
+}
+
+.project-cover:hover .project-placeholder span {
+    color: var(--pink);
+}
+
+.project-placeholder p {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.project-placeholder small {
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+
+/* 作品文字介紹 */
+
+.project-number {
+    color: var(--pink);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.project-detail h2 {
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: normal;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.project-type {
+    color: var(--green);
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.project-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+
+/* 作品頁面結尾 */
+
+.project-ending {
+    text-align: center;
+    padding: 60px 0 80px;
+}
+
+.project-ending p:first-child {
+    color: var(--pink);
+    font-size: 25px;
+    letter-spacing: 10px;
+    margin-bottom: 20px;
+}
+
+.project-ending h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: clamp(30px, 5vw, 55px);
+    margin-bottom: 15px;
+}
+
+.project-ending p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* 上一頁與下一頁按鈕 */
+
+.project-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 35px 0;
+}
+
+.page-link {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.page-link small {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.page-link span {
+    font-family: Georgia, serif;
+    font-size: clamp(18px, 3vw, 30px);
+}
+
+.page-link:hover {
+    color: var(--pink);
+}
+
+.next-page {
+    text-align: right;
+}
+
+
+/* 14｜作品子頁面手機版 */
+
+@media screen and (max-width: 768px) {
+
+    .project-banner {
+        min-height: 45vh;
+        padding: 60px 8%;
+    }
+
+    .project-banner .title {
+        font-size: clamp(45px, 12vw, 80px);
+        letter-spacing: -2px;
+    }
+
+    .project-banner::after {
+        font-size: 40px;
+        top: 10%;
+        right: 8%;
+    }
+
+    .project-item {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 20px 0 40px;
+        margin-bottom: 30px;
+    }
+
+    .project-item:nth-of-type(even) .project-cover {
+        order: 0;
+    }
+
+    .project-item:nth-of-type(even) .project-detail {
+        order: 0;
+    }
+
+    .project-placeholder span {
+        font-size: 45px;
+    }
+
+    .project-navigation {
+        gap: 15px;
+    }
+
+    .page-link small {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+}
+
+
+/* 減少動畫設定 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+
+}
+
+
+/* =========================
+   15｜平面設計作品展示
+   ========================= */
+
+
+/* 雙欄作品排版 */
+
+.graphic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 45px;
+    row-gap: 80px;
+    margin-top: 50px;
+}
+
+
+/* 單一作品區塊 */
+
+.graphic-item {
+    min-width: 0;
+    padding-bottom: 35px;
+    border-bottom: 1px solid var(--line);
+}
+
+
+/* 平面作品圖片比例 */
+
+.graphic-item .project-placeholder {
+    aspect-ratio: 4 / 5;
+}
+
+.graphic-item .project-cover img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+}
+
+
+/* 作品文字介紹 */
+
+.graphic-detail {
+    padding-top: 25px;
+}
+
+.graphic-detail h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: normal;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    transition: color .3s ease;
+}
+
+.graphic-item:hover h2 {
+    color: var(--pink);
+}
+
+.graphic-detail .project-number {
+    margin-bottom: 10px;
+}
+
+.graphic-detail .project-type {
+    margin-bottom: 18px;
+}
+
+.graphic-detail .project-description {
+    font-size: 14px;
+    line-height: 2;
+}
+
+.graphic-detail .tags {
+    margin-top: 20px;
+}
+
+
+/* 返回按鈕間距 */
+
+.back-area .back-button {
+    margin: 5px;
+}
+
+
+/* =========================
+   16｜平面設計手機版
+   ========================= */
+
+@media screen and (max-width: 768px) {
+
+    .graphic-grid {
+        grid-template-columns: 1fr;
+        row-gap: 50px;
+        margin-top: 30px;
+    }
+
+    .graphic-item {
+        padding-bottom: 30px;
+    }
+
+    .graphic-detail {
+        padding-top: 20px;
+    }
+
+    .graphic-detail h2 {
+        font-size: 26px;
+    }
+
+}
+
+
+/* =========================
+   17｜插畫創作作品展示
+   ========================= */
+
+
+/* 插畫作品整體排版 */
+
+.illustration-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 45px;
+    row-gap: 80px;
+    margin-top: 50px;
+}
+
+
+/* 單一插畫作品 */
+
+.illustration-item {
+    min-width: 0;
+    padding-bottom: 45px;
+    border-bottom: 1px solid var(--line);
+}
+
+
+/* 橫式作品：完整大圖展示 */
+
+.illustration-featured {
+    grid-column: 1 / -1;
+}
+
+.illustration-featured .project-placeholder {
+    aspect-ratio: 16 / 10;
+}
+
+
+/* 直式作品：左圖右文 */
+
+.illustration-portrait {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.illustration-portrait .project-placeholder {
+    aspect-ratio: 3 / 4;
+}
+
+
+/* 保留插畫作品原始比例 */
+
+.illustration-item .project-cover img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+
+/* 插畫作品文字介紹 */
+
+.illustration-detail {
+    min-width: 0;
+    padding-top: 25px;
+}
+
+.illustration-detail h2 {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: normal;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    transition: color .3s ease;
+}
+
+
+/* 橫式作品標題 */
+
+.illustration-featured .illustration-detail h2 {
+    font-size: clamp(30px, 4vw, 45px);
+}
+
+
+/* 直式作品文字位置 */
+
+.illustration-portrait .illustration-detail {
+    padding-top: 0;
+}
+
+
+/* 滑鼠經過作品時的效果 */
+
+.illustration-item:hover h2 {
+    color: var(--pink);
+}
+
+
+/* 作品編號 */
+
+.illustration-detail .project-number {
+    margin-bottom: 10px;
+}
+
+
+/* 作品類型 */
+
+.illustration-detail .project-type {
+    margin-bottom: 18px;
+}
+
+
+/* 作品介紹 */
+
+.illustration-detail .project-description {
+    font-size: 14px;
+    line-height: 2;
+}
+
+
+/* 作品標籤 */
+
+.illustration-detail .tags {
+    margin-top: 20px;
+}
+
+
+/* =========================
+   18｜插畫創作手機版
+   ========================= */
+
+@media screen and (max-width: 768px) {
+
+    /* 手機版改為單欄展示 */
+
+    .illustration-grid {
+        grid-template-columns: 1fr;
+        row-gap: 50px;
+        margin-top: 30px;
+    }
+
+    .illustration-featured,
+    .illustration-portrait {
+        grid-column: 1 / -1;
+    }
+
+
+    /* 直式作品改為上圖下文 */
+
+    .illustration-portrait {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+
+    /* 作品間距 */
+
+    .illustration-item {
+        padding-bottom: 30px;
+    }
+
+
+    /* 作品文字 */
+
+    .illustration-detail {
+        padding-top: 20px;
+    }
+
+    .illustration-portrait .illustration-detail {
+        padding-top: 0;
+    }
+
+    .illustration-detail h2 {
+        font-size: 26px;
+    }
+
+    .illustration-featured .illustration-detail h2 {
+        font-size: 30px;
+    }
+
+}
+
+
+/* =========================
+   19｜攝影作品系列
+   ========================= */
+
+
+.photography-container {
+    --photo-gap: 20px;
+}
+
+
+/* 攝影系列之間的間距 */
+
+.photo-series {
+    padding: 45px 0 85px;
+    margin-bottom: 45px;
+    border-bottom: 1px solid var(--line);
+}
+
+
+/* 攝影系列標題區 */
+
+.photo-series-heading {
+    margin-bottom: 40px;
+}
+
+.photo-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.photo-title-row h2 {
+    font-family: Georgia, "PingFang TC", serif;
+    font-size: clamp(28px, 4vw, 55px);
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+.photo-title-row .project-count {
+    flex-shrink: 0;
+}
+
+.photo-series-heading .project-description {
+    max-width: 650px;
+}
+
+
+/* 每個系列結尾的小文字 */
+
+.photo-series-caption {
+    margin-top: 30px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-style: italic;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+
+/* =========================
+   20｜不規則攝影拼圖畫廊
+   ========================= */
+
+
+/* 所有照片共用設定 */
+
+.photo-frame {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--gray);
+    border: 1px solid var(--line);
+    transition: border-color .3s ease;
+}
+
+.photo-frame:hover {
+    border-color: var(--pink);
+}
+
+
+/* 照片比例 */
+
+.ratio-landscape {
+    aspect-ratio: 3 / 2;
+}
+
+.ratio-tall {
+    aspect-ratio: 9 / 16;
+}
+
+.ratio-portrait {
+    aspect-ratio: 3 / 4;
+}
+
+
+/* 照片預留框 */
+
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    padding: 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    color: var(--muted);
+    text-align: center;
+}
+
+.photo-placeholder span {
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 3vw, 45px);
+    transition: color .3s ease;
+}
+
+.photo-placeholder p {
+    font-size: 11px;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+}
+
+.photo-placeholder small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    opacity: .7;
+}
+
+.photo-frame:hover .photo-placeholder span {
+    color: var(--pink);
+}
+
+
+/* 放入實際照片後的樣式 */
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    cursor: zoom-in;
+    transition: opacity .3s ease;
+}
+
+.photo-frame img:hover {
+    opacity: .85;
+}
+
+.photo-frame img:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: -3px;
+}
+
+
+/* 共用直向照片群組 */
+
+.photo-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--photo-gap);
+    min-width: 0;
+}
+
+
+/* -------------------------
+   NOWZ 簽售會拼圖排版
+   ------------------------- */
+
+.nowz-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
+    gap: var(--photo-gap);
+    align-items: start;
+}
+
+
+/* 左側上方兩張小橫圖 */
+
+.photo-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--photo-gap);
+}
+
+
+/* 最後一張橫圖縮小 */
+
+.nowz-last {
+    width: 58%;
+    align-self: flex-start;
+}
+
+
+/* -------------------------
+   Can't Be Blue 演唱會
+   ------------------------- */
+
+.concert-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--photo-gap);
+    align-items: start;
+}
+
+
+/* 四張直式照片高低錯落 */
+
+.concert-gallery .photo-frame:nth-child(1) {
+    margin-top: 0;
+}
+
+.concert-gallery .photo-frame:nth-child(2) {
+    margin-top: 70px;
+}
+
+.concert-gallery .photo-frame:nth-child(3) {
+    margin-top: 20px;
+}
+
+.concert-gallery .photo-frame:nth-child(4) {
+    margin-top: 105px;
+}
+
+
+/* -------------------------
+   夜景與光影拼圖排版
+   ------------------------- */
+
+.night-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: var(--photo-gap);
+    align-items: start;
+}
+
+
+/* 左側下方的拼圖組合 */
+
+.night-inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--photo-gap);
+    align-items: start;
+}
+
+
+/* 最後一張夜景照片縮小 */
+
+.night-last {
+    width: 80%;
+    align-self: flex-start;
+}
+
+
+/* =========================
+   21｜照片放大觀看功能
+   ========================= */
+
+.photo-viewer {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 65px 30px 30px;
+
+    border: none;
+    background: rgba(15, 16, 20, .97);
+    color: var(--white);
+
+    overflow: auto;
+}
+
+
+/* 只有開啟時才顯示 */
+
+.photo-viewer[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.photo-viewer::backdrop {
+    background: rgba(0, 0, 0, .85);
+}
+
+
+/* 放大後的照片 */
+
+.photo-viewer img {
+    display: block;
+    max-width: 90vw;
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* 照片說明 */
+
+.photo-viewer p {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-align: center;
+}
+
+
+/* 關閉按鈕 */
+
+.photo-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+
+    background: transparent;
+    border: none;
+    color: var(--white);
+
+    font-size: 40px;
+    font-weight: normal;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: color .3s ease;
+}
+
+.photo-close:hover {
+    color: var(--pink);
+}
+
+
+/* =========================
+   22｜攝影作品手機版
+   ========================= */
+
+@media screen and (max-width: 768px) {
+
+    .photography-container {
+        --photo-gap: 12px;
+    }
+
+
+    /* 攝影系列間距 */
+
+    .photo-series {
+        padding: 25px 0 55px;
+        margin-bottom: 30px;
+    }
+
+    .photo-series-heading {
+        margin-bottom: 25px;
+    }
+
+    .photo-title-row {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .photo-title-row h2 {
+        font-size: 30px;
+    }
+
+
+    /* NOWZ 手機版 */
+
+    .nowz-gallery {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    }
+
+    .photo-pair {
+        grid-template-columns: 1fr;
+    }
+
+    .nowz-last {
+        width: 85%;
+    }
+
+
+    /* 演唱會手機版：兩欄交錯 */
+
+    .concert-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .concert-gallery .photo-frame:nth-child(1),
+    .concert-gallery .photo-frame:nth-child(3) {
+        margin-top: 0;
+    }
+
+    .concert-gallery .photo-frame:nth-child(2),
+    .concert-gallery .photo-frame:nth-child(4) {
+        margin-top: 30px;
+    }
+
+
+    /* 夜景手機版 */
+
+    .night-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .night-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .night-last {
+        width: 100%;
+    }
+
+
+    /* 預留框文字 */
+
+    .photo-placeholder {
+        padding: 5px;
+        gap: 5px;
+    }
+
+    .photo-placeholder span {
+        font-size: 22px;
+    }
+
+    .photo-placeholder p {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .photo-placeholder small {
+        font-size: 9px;
+    }
+
+
+    /* 照片放大視窗 */
+
+    .photo-viewer {
+        padding: 60px 15px 20px;
+    }
+
+    .photo-close {
+        top: 15px;
+        right: 20px;
+        font-size: 35px;
+    }
+
+}
+
+
+/* 減少動態效果設定 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .photo-frame,
+    .photo-frame img,
+    .photo-placeholder span,
+    .photo-close {
+        transition: none;
+    }
+
+}
+
+
+/* =====================================
+   23. FAN PROJECTS 應援作品頁面
+===================================== */
+
+
+/* 應援頁面主視覺 */
+
+.fan-banner::after {
+    content: "♡";
+    color: var(--pink);
+    font-family: Georgia, serif;
+    font-size: clamp(70px, 12vw, 150px);
+    opacity: 0.75;
+    transform: rotate(12deg);
+    pointer-events: none;
+}
+
+.fan-container {
+    padding-top: 70px;
+}
+
+
+/* 每組應援企劃 */
+
+.fan-series {
+    padding: 65px 0 85px;
+    margin-bottom: 55px;
+    border-bottom: 1px solid var(--line);
+}
+
+.fan-series-heading {
+    max-width: 760px;
+    margin-bottom: 45px;
+}
+
+.fan-series-heading .project-number {
+    color: var(--pink);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.fan-series-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 65px);
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.fan-series-heading .project-type {
+    color: var(--green);
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.fan-series-heading .project-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+
+/* 拼貼畫廊基本設定 */
+
+.fan-collage {
+    display: grid;
+    align-items: start;
+    gap: 30px;
+    margin-top: 35px;
+    margin-bottom: 35px;
+}
+
+.fan-column {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    min-width: 0;
+}
+
+.fan-frame {
+    min-width: 0;
+    margin: 0;
+    padding: 10px;
+    background: var(--gray);
+    border: 1px solid var(--line);
+    box-sizing: border-box;
+    transition:
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.fan-frame:hover {
+    border-color: var(--pink);
+    transform: translateY(-4px);
+}
+
+
+/* 保留圖片原始比例，不裁切 */
+
+.fan-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+
+/* 照片下方的小文字 */
+
+.fan-frame figcaption {
+    padding: 13px 5px 5px;
+    color: var(--muted);
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    line-height: 1.6;
+}
+
+
+/* 左右錯落排列 */
+
+.fan-offset {
+    margin-top: 45px;
+}
+
+
+/* PROJECT 01、03、05
+   兩張圖片不等寬排列 */
+
+.fan-two {
+    grid-template-columns:
+        minmax(0, 1.25fr)
+        minmax(0, 0.85fr);
+}
+
+.fan-reverse {
+    grid-template-columns:
+        minmax(0, 0.85fr)
+        minmax(0, 1.25fr);
+}
+
+
+/* PROJECT 02
+   Stray Kids AAA */
+
+.fan-aaa {
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(0, 1fr);
+}
+
+
+/* PDF 展示設定 */
+
+.fan-pdf {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: none;
+    background: var(--background);
+}
+
+.pdf-landscape {
+    aspect-ratio: 4 / 3;
+}
+
+.pdf-portrait {
+    aspect-ratio: 3 / 4;
+}
+
+.fan-pdf a {
+    color: var(--pink);
+    font-size: 14px;
+}
+
+
+/* PROJECT 04
+   幸運草手作吊飾 */
+
+.fan-clover {
+    grid-template-columns:
+        minmax(0, 1.25fr)
+        minmax(0, 0.85fr);
+}
+
+
+/* PROJECT 06
+   Can't Be Blue */
+
+.fan-blue {
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(0, 0.8fr);
+}
+
+.fan-wide {
+    grid-column: 1 / -1;
+    width: 85%;
+    justify-self: center;
+    margin-top: 15px;
+}
+
+
+/* 作品標籤 */
+
+.fan-series .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+
+/* 合作設計署名 */
+
+.fan-credit {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
+
+
+/* 應援作品結尾 */
+
+.fan-ending {
+    padding: 80px 0 100px;
+    text-align: center;
+}
+
+.fan-ending-symbols {
+    color: var(--pink);
+    font-size: 28px;
+    letter-spacing: 12px;
+    margin-bottom: 30px;
+}
+
+.fan-ending h2 {
+    color: var(--white);
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 65px);
+    font-style: italic;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.fan-ending > p:not(.fan-ending-symbols) {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.fan-ending-note {
+    margin-top: 15px;
+    font-size: 12px !important;
+}
+
+
+/* =====================================
+   24. FAN PROJECTS 手機版 RWD
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    .fan-container {
+        padding-top: 40px;
+    }
+
+    .fan-banner::after {
+        font-size: 60px;
+        opacity: 0.5;
+    }
+
+    .fan-series {
+        padding: 40px 0 50px;
+        margin-bottom: 30px;
+    }
+
+    .fan-series-heading {
+        margin-bottom: 25px;
+    }
+
+    .fan-series-heading h2 {
+        font-size: 36px;
+    }
+
+    .fan-collage {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 25px;
+    }
+
+    .fan-column {
+        gap: 20px;
+    }
+
+    .fan-offset {
+        margin-top: 0;
+    }
+
+    .fan-frame {
+        padding: 8px;
+    }
+
+    .fan-frame figcaption {
+        font-size: 11px;
+    }
+
+    .fan-wide {
+        grid-column: auto;
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .fan-ending {
+        padding: 50px 0 70px;
+    }
+
+    .fan-ending h2 {
+        font-size: 35px;
+    }
+
+    .fan-ending-symbols {
+        font-size: 23px;
+        letter-spacing: 8px;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fan-frame {
+        transition: none;
+    }
+
+    .fan-frame:hover {
+        transform: none;
+    }
+
+}
+
+/* =====================================
+   25. CONTACT 聯絡資訊頁面
+===================================== */
+
+
+/* 頁面主視覺 */
+
+.contact-banner::after {
+    content: "✉";
+    color: var(--pink);
+    font-size: clamp(60px, 10vw, 120px);
+    opacity: 0.5;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+.contact-banner .title {
+    font-size: clamp(45px, 8vw, 110px);
+}
+
+.contact-container {
+    padding-top: 70px;
+    scroll-margin-top: 100px;
+}
+
+
+/* 各區塊共用設定 */
+
+.contact-section {
+    padding: 65px 0 85px;
+    margin-bottom: 45px;
+    border-bottom: 1px solid var(--line);
+}
+
+.contact-section-heading {
+    margin-bottom: 45px;
+}
+
+.contact-section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 60px);
+    font-weight: normal;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.contact-section-heading > p:not(.section-label) {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+
+/* =========================
+   個人名片
+========================= */
+
+.contact-profile {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 0.85fr)
+        minmax(0, 1.15fr);
+    align-items: center;
+    gap: 70px;
+}
+
+
+/* 拍立得照片 */
+
+.contact-polaroid {
+    position: relative;
+    padding: 15px;
+    background: var(--gray);
+    border: 1px solid var(--line);
+    transform: rotate(-2deg);
+    transition: transform 0.4s ease;
+}
+
+.contact-polaroid:hover {
+    transform: rotate(0deg);
+}
+
+.contact-polaroid::before {
+    content: "♡";
+    position: absolute;
+    top: -25px;
+    right: -12px;
+    color: var(--pink);
+    font-size: 50px;
+    z-index: 1;
+}
+
+.contact-photo {
+    width: 100%;
+    overflow: hidden;
+    background: var(--background);
+}
+
+.contact-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.contact-polaroid-caption {
+    padding: 20px 10px 10px;
+}
+
+.contact-polaroid-caption h2 {
+    font-family: Georgia, serif;
+    color: var(--green);
+    font-size: 38px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.contact-polaroid-caption p {
+    color: var(--muted);
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* 個人介紹文字 */
+
+.contact-intro {
+    min-width: 0;
+}
+
+.contact-intro h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 55px);
+    font-weight: normal;
+    line-height: 1.3;
+    margin-bottom: 25px;
+}
+
+.contact-intro h3 {
+    font-size: 22px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.contact-school {
+    color: var(--green);
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.contact-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2.1;
+    margin-bottom: 18px;
+}
+
+.contact-intro .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+
+/* 電子郵件 */
+
+.contact-email {
+    margin-top: 35px;
+    padding-top: 30px;
+    border-top: 1px solid var(--line);
+}
+
+.contact-email .section-label {
+    margin-bottom: 15px;
+}
+
+.contact-email a {
+    display: inline-block;
+    color: var(--white);
+    font-family: Georgia, serif;
+    font-size: clamp(16px, 2vw, 24px);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.3s ease;
+}
+
+.contact-email a:hover {
+    color: var(--pink);
+}
+
+.contact-email > p:last-child {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    font-style: italic;
+}
+
+
+/* =========================
+   社群帳號小卡
+========================= */
+
+.social-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 35px;
+    align-items: stretch;
+}
+
+.social-card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-width: 0;
+    padding: 35px;
+    background: var(--gray);
+    border: 1px solid var(--line);
+    box-sizing: border-box;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.social-card:hover {
+    transform: translateY(-5px);
+}
+
+.social-stars {
+    border-color: var(--pink);
+}
+
+.social-life {
+    border-color: var(--green);
+}
+
+.social-symbol {
+    display: block;
+    font-size: 55px;
+    line-height: 1;
+    margin-bottom: 25px;
+}
+
+.social-stars .social-symbol {
+    color: var(--pink);
+}
+
+.social-life .social-symbol {
+    color: var(--green);
+}
+
+.social-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.social-card h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.social-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+
+/* 社群連結 */
+
+.social-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.social-link > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.social-link small {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.social-link > div > span {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.social-arrow {
+    font-size: 22px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.social-link:hover .social-arrow {
+    transform: translate(3px, -3px);
+}
+
+.social-stars .social-link:hover {
+    color: var(--pink);
+}
+
+.social-life .social-link:hover {
+    color: var(--green);
+}
+
+.social-note {
+    margin-top: auto;
+    padding-top: 30px;
+    color: var(--muted);
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   MY STARS 星座收藏
+========================= */
+
+.contact-section-heading .stars-hint {
+    margin-top: 15px;
+    color: var(--pink);
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.stars-universe {
+    position: relative;
+    min-height: 700px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+
+    background-color: var(--background);
+
+    background-image:
+        radial-gradient(
+            circle at 25% 25%,
+            rgba(230, 189, 208, 0.07),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 75% 70%,
+            rgba(169, 182, 157, 0.08),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle,
+            rgba(240, 239, 234, 0.22) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        auto,
+        auto,
+        47px 47px;
+}
+
+
+/* 星座連線 */
+
+.constellation-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+
+/* 每一顆星星 */
+
+.star-item {
+    position: absolute;
+    display: block;
+    width: 28%;
+    text-align: center;
+    text-decoration: none;
+    color: var(--white);
+    cursor: pointer;
+    transform: translateX(-50%);
+    z-index: 1;
+    transition: filter 0.3s ease;
+}
+
+.star-icon {
+    display: block;
+    font-size: 40px;
+    line-height: 1;
+    margin-bottom: 15px;
+    color: var(--pink);
+    text-shadow:
+        0 0 15px rgba(230, 189, 208, 0.45);
+    animation: starTwinkle 3s ease-in-out infinite;
+}
+
+
+/* 粉色星星 */
+
+.star-01 .star-icon,
+.star-03 .star-icon,
+.star-05 .star-icon {
+    color: var(--pink);
+    text-shadow:
+        0 0 15px rgba(230, 189, 208, 0.45);
+}
+
+
+/* 灰綠色星星 */
+
+.star-02 .star-icon,
+.star-04 .star-icon,
+.star-06 .star-icon {
+    color: var(--green);
+    text-shadow:
+        0 0 15px rgba(169, 182, 157, 0.45);
+    animation-delay: 1.5s;
+}
+
+
+/* 偶像團體及名字 */
+
+.star-group {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.star-item h3 {
+    color: var(--white);
+    font-family: Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 34px);
+    font-weight: normal;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    transition: color 0.3s ease;
+}
+
+.star-korean {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+
+/* 名字旁邊的小箭頭 */
+
+.star-arrow {
+    display: inline-block;
+    font-size: 0.45em;
+    vertical-align: middle;
+    color: var(--muted);
+    opacity: 0.65;
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* 六顆星星的錯落位置 */
+
+.star-01 {
+    top: 12%;
+    left: 18%;
+}
+
+.star-02 {
+    top: 20%;
+    left: 79%;
+}
+
+.star-03 {
+    top: 41%;
+    left: 32%;
+}
+
+.star-04 {
+    top: 53%;
+    left: 72%;
+}
+
+.star-05 {
+    top: 70%;
+    left: 19%;
+}
+
+.star-06 {
+    top: 79%;
+    left: 82%;
+}
+
+
+/* 星星閃爍動畫 */
+
+@keyframes starTwinkle {
+
+    0%, 100% {
+        opacity: 0.65;
+        transform: scale(0.95);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+
+}
+
+
+/* 星星滑鼠互動 */
+
+.star-item:hover {
+    filter: brightness(1.2);
+}
+
+.star-item:hover .star-icon {
+    animation: none;
+    opacity: 1;
+    transform: scale(1.25);
+    text-shadow: 0 0 25px currentColor;
+}
+
+.star-item:hover h3 {
+    color: var(--pink);
+}
+
+.star-02:hover h3,
+.star-04:hover h3,
+.star-06:hover h3 {
+    color: var(--green);
+}
+
+.star-item:hover .star-arrow {
+    opacity: 1;
+    transform: translate(2px, -2px);
+}
+
+
+/* 鍵盤操作時的提示 */
+
+.star-item:focus-visible,
+.social-link:focus-visible,
+.contact-email a:focus-visible,
+.contact-home-button:focus-visible {
+    outline: 1px dashed var(--pink);
+    outline-offset: 6px;
+}
+
+
+/* 小星星裝飾 */
+
+.tiny-star {
+    position: absolute;
+    color: var(--muted);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.tiny-01 {
+    top: 8%;
+    left: 48%;
+    font-size: 20px;
+}
+
+.tiny-02 {
+    top: 30%;
+    left: 55%;
+    font-size: 30px;
+}
+
+.tiny-03 {
+    top: 38%;
+    left: 8%;
+    font-size: 18px;
+}
+
+.tiny-04 {
+    top: 50%;
+    left: 90%;
+    font-size: 25px;
+}
+
+.tiny-05 {
+    top: 65%;
+    left: 47%;
+    font-size: 15px;
+}
+
+.tiny-06 {
+    top: 88%;
+    left: 47%;
+    color: var(--pink);
+    font-size: 24px;
+}
+
+.tiny-07 {
+    top: 15%;
+    left: 94%;
+    font-size: 25px;
+}
+
+.tiny-08 {
+    top: 90%;
+    left: 7%;
+    font-size: 18px;
+}
+
+
+/* 星座區域下方文字 */
+
+.stars-caption {
+    color: var(--muted);
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: center;
+    margin-top: 25px;
+}
+
+
+/* =========================
+   給訪客的一封小信
+========================= */
+
+.contact-letter {
+    position: relative;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 60px;
+    background: var(--gray);
+    border: 1px solid var(--line);
+    box-sizing: border-box;
+}
+
+.letter-decoration {
+    position: absolute;
+    top: -30px;
+    right: 25px;
+    color: var(--pink);
+    font-size: 65px;
+    transform: rotate(15deg);
+}
+
+.contact-letter h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: normal;
+    font-style: italic;
+    line-height: 1.3;
+    margin-bottom: 35px;
+}
+
+.contact-letter > p:not(.section-label) {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2.2;
+    margin-bottom: 20px;
+}
+
+.contact-letter > p.letter-greeting {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--white);
+}
+
+.letter-signature {
+    margin-top: 40px;
+    text-align: right;
+    color: var(--pink);
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+.letter-signature p {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.letter-signature h3 {
+    font-size: 35px;
+    font-weight: normal;
+}
+
+
+/* =========================
+   網站結尾
+========================= */
+
+.contact-ending {
+    padding: 80px 0 100px;
+    text-align: center;
+}
+
+.contact-ending-symbols {
+    color: var(--pink);
+    font-size: 28px;
+    letter-spacing: 12px;
+    margin-bottom: 30px;
+}
+
+.contact-ending h2 {
+    color: var(--white);
+    font-family: Georgia, serif;
+    font-size: clamp(40px, 7vw, 90px);
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.ending-wish {
+    color: var(--green);
+    font-family: Georgia, serif;
+    font-size: clamp(17px, 2.5vw, 25px);
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.ending-chinese {
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
+
+.contact-home-button {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 15px 30px;
+    border: 1px solid var(--white);
+    border-radius: 50px;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.5;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.contact-home-button:hover {
+    background: var(--pink);
+    color: var(--background);
+    border-color: var(--pink);
+}
+
+
+/* =====================================
+   26. CONTACT 手機版 RWD
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    .contact-banner .title {
+        font-size: clamp(40px, 10vw, 70px);
+        letter-spacing: -1px;
+    }
+
+    .contact-banner::after {
+        font-size: 50px;
+        opacity: 0.3;
+    }
+
+    .contact-container {
+        padding-top: 30px;
+    }
+
+    .contact-section {
+        padding: 40px 0 55px;
+        margin-bottom: 25px;
+    }
+
+    .contact-section-heading {
+        margin-bottom: 30px;
+    }
+
+
+    /* 個人名片 */
+
+    .contact-profile {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .contact-polaroid {
+        width: 85%;
+        margin: 0 auto;
+        box-sizing: border-box;
+    }
+
+    .contact-intro h2 {
+        font-size: 35px;
+    }
+
+    .contact-intro h3 {
+        font-size: 20px;
+    }
+
+
+    /* 社群小卡 */
+
+    .social-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .social-card {
+        padding: 25px;
+    }
+
+
+    /* 星座收藏 */
+
+    .stars-universe {
+        min-height: auto;
+        display: grid;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 45px 15px;
+        padding: 35px 15px;
+    }
+
+    .constellation-lines {
+        display: none;
+    }
+
+    .star-item {
+        position: relative;
+        width: auto;
+        top: auto;
+        left: auto;
+        transform: none;
+    }
+
+    .star-02,
+    .star-04,
+    .star-06 {
+        margin-top: 25px;
+    }
+
+    .star-icon {
+        font-size: 30px;
+    }
+
+    .star-item h3 {
+        font-size: clamp(16px, 4vw, 21px);
+        overflow-wrap: anywhere;
+    }
+
+    .star-group {
+        font-size: 9px;
+        letter-spacing: 1px;
+        overflow-wrap: anywhere;
+    }
+
+    .star-korean {
+        font-size: 11px;
+    }
+
+    .tiny-star {
+        opacity: 0.2;
+    }
+
+
+    /* 給訪客的小信 */
+
+    .contact-letter {
+        padding: 30px 25px;
+    }
+
+    .contact-letter h2 {
+        font-size: 30px;
+    }
+
+    .letter-decoration {
+        font-size: 45px;
+        top: -20px;
+        right: 15px;
+    }
+
+
+    /* 網站結尾 */
+
+    .contact-ending {
+        padding: 50px 0 70px;
+    }
+
+    .contact-ending h2 {
+        font-size: 45px;
+    }
+
+    .contact-ending-symbols {
+        font-size: 22px;
+        letter-spacing: 8px;
+    }
+
+    .contact-home-button {
+        padding: 13px 20px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* =====================================
+   27. CONTACT 動態效果與無障礙設定
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .star-icon {
+        animation: none;
+    }
+
+    .contact-polaroid,
+    .social-card,
+    .social-link,
+    .social-arrow,
+    .star-item,
+    .star-item h3,
+    .star-arrow,
+    .contact-email a,
+    .contact-home-button {
+        transition: none;
+    }
+
+    .contact-polaroid:hover {
+        transform: rotate(-2deg);
+    }
+
+    .social-card:hover {
+        transform: none;
+    }
+
+    .star-item:hover .star-icon,
+    .star-item:hover .star-arrow,
+    .social-link:hover .social-arrow {
+        transform: none;
+    }
+
+}
+
+/* =====================================
+   28. CONTACT 雙格拍立得照片
+===================================== */
+
+/* 兩張照片上下排列 */
+
+.contact-photo-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* 保留照片原始比例 */
+
+.contact-photo-stack img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border-radius: 0;
+}
+
+/* 拍立得照片框 */
+
+.contact-polaroid {
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* 照片下方的小文字 */
+
+.contact-polaroid-caption .contact-photo-note {
+    color: var(--pink);
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-style: italic;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+/* 手機版排版 */
+
+
+/* =====================================
+   29. INDEX 首頁作品分類封面
+===================================== */
+
+
+/* 封面圖片容器 */
+
+#works .work-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    overflow: hidden;
+    background: #191B20;
+}
+
+
+/* 封面圖片 */
+
+#works .work-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+
+    transition:
+        transform 0.6s ease,
+        filter 0.6s ease;
+}
+
+
+/* 圖片左上角的分類編號 */
+
+#works .work-image > span {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 2;
+
+    color: #F0EFEA;
+    background: rgba(25, 27, 32, 0.65);
+
+    padding: 7px 12px;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+
+/* 滑鼠移入時，圖片微微放大 */
+
+#works .work-card:hover .work-image img {
+    transform: scale(1.06);
+    filter: brightness(1.12);
+}
+
+
+/* 鍵盤操作提示 */
+
+#works .work-card:focus-visible {
+    outline: 2px solid #E6BDD0;
+    outline-offset: 5px;
+}
+
+
+/* 首頁個人照片 */
+
+.home-profile-photo {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+
+/* 手機版 */
+
+@media screen and (max-width: 600px) {
+
+    #works .work-image > span {
+        top: 10px;
+        left: 10px;
+        font-size: 12px;
+    }
+
+    .home-profile-photo {
+        max-width: 280px;
+    }
+
+}
+
+
+
+/* =====================================
+   30. BRANDING 品牌設計作品展示
+===================================== */
+
+
+/* =========================
+   品牌專案整體排版
+========================= */
+
+.branding-container .branding-project {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    margin-bottom: 100px;
+    padding-bottom: 70px;
+    border-bottom: 1px solid #45474D;
+    box-sizing: border-box;
+}
+
+.branding-project > .project-cover,
+.branding-project > .project-detail {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   品牌作品主圖
+========================= */
+
+.branding-container .brand-main-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    padding: 10px;
+    background: #30343C;
+    border: 1px solid #45474D;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.brand-main-cover img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border-radius: 0;
+
+    transition:
+        filter 0.4s ease;
+}
+
+.brand-main-cover:hover {
+    border-color: #E6BDD0;
+}
+
+.brand-main-cover:hover img {
+    filter: brightness(1.05);
+}
+
+
+/* =========================
+   實體成品展示區域
+========================= */
+
+.branding-container .brand-real-section {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    margin-top: 20px;
+    padding-top: 35px;
+    border-top: 1px solid #45474D;
+    box-sizing: border-box;
+}
+
+
+/* 英文小標籤 */
+
+.brand-real-label {
+    color: #A9B69D;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+
+/* 實體作品標題 */
+
+.brand-real-title {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: normal;
+    line-height: 1.3;
+    color: #F0EFEA;
+    margin-bottom: 18px;
+}
+
+
+/* 實體作品介紹 */
+
+.brand-real-description {
+    max-width: 680px;
+    color: #B8BCC6;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+
+/* =========================
+   照片共用排版
+========================= */
+
+.brand-real-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 30px;
+    width: 100%;
+}
+
+
+/* 照片直向排列 */
+
+.brand-real-column {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    min-width: 0;
+}
+
+
+/* 照片外框 */
+
+.brand-real-photo {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 10px;
+    background: #30343C;
+    border: 1px solid #45474D;
+    box-sizing: border-box;
+
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease;
+}
+
+
+/* 保留照片原始比例 */
+
+.brand-real-photo img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border-radius: 0;
+}
+
+
+/* 照片下方說明 */
+
+.brand-real-photo figcaption {
+    padding: 14px 5px 5px;
+    color: #B8BCC6;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-style: italic;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+
+    transition: color 0.3s ease;
+}
+
+
+/* 滑鼠互動效果 */
+
+.brand-real-photo:hover {
+    transform: translateY(-4px);
+    border-color: #E6BDD0;
+}
+
+.brand-real-photo:hover figcaption {
+    color: #E6BDD0;
+}
+
+
+/* 橫跨兩欄的照片 */
+
+.brand-real-wide {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================
+   01 綠野仙蔥
+========================= */
+
+.brand-onion-grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+}
+
+
+/* =========================
+   02 莓日
+========================= */
+
+.brand-berry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+
+/* =========================
+   03 好楓戶農家
+========================= */
+
+.brand-farm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 30px;
+}
+
+
+/* 特務背心置中展示 */
+
+.brand-farm-grid .brand-farm-uniform {
+    width: 65%;
+    max-width: 650px;
+    justify-self: center;
+}
+
+
+/* =========================
+   平板版排版
+========================= */
+
+@media screen and (max-width: 900px) {
+
+    .branding-container .branding-project {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-bottom: 70px;
+        padding-bottom: 50px;
+    }
+
+    .branding-container .brand-real-section {
+        margin-top: 10px;
+        padding-top: 30px;
+    }
+
+    .brand-real-grid,
+    .brand-real-column {
+        gap: 20px;
+    }
+
+}
+
+
+/* =========================
+   手機版排版
+========================= */
+
+@media screen and (max-width: 600px) {
+
+    .branding-container .branding-project {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-bottom: 50px;
+        padding-bottom: 40px;
+    }
+
+    .brand-real-grid,
+    .brand-onion-grid,
+    .brand-berry-grid,
+    .brand-farm-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .brand-real-column {
+        gap: 22px;
+    }
+
+    .brand-real-wide {
+        grid-column: auto;
+    }
+
+    .brand-farm-grid .brand-farm-uniform {
+        width: 100%;
+    }
+
+    .branding-container .brand-real-section {
+        margin-top: 10px;
+        padding-top: 25px;
+    }
+
+    .brand-real-photo {
+        padding: 8px;
+    }
+
+    .brand-real-description {
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================
+   減少動態效果
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .brand-real-photo,
+    .brand-real-photo figcaption,
+    .brand-main-cover img {
+        transition: none;
+    }
+
+    .brand-real-photo:hover {
+        transform: none;
+    }
+
+}
+
+/* =====================================
+   31. GRAPHIC DESIGN 平面設計圖片展示
+===================================== */
+
+
+/* 作品圖片外框 */
+
+.graphic-portfolio .graphic-item .project-cover:has(img) {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    padding: 10px;
+    box-sizing: border-box;
+    background: #30343C;
+    overflow: hidden;
+}
+
+
+/* 保留作品原始比例，不裁切 */
+
+.graphic-portfolio .graphic-item .project-cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border-radius: 0;
+}
+
+
+/* 作品卡片靠上對齊 */
+
+.graphic-portfolio .graphic-grid {
+    align-items: start;
+}
+
+
+/* 手機版排版 */
+
+@media (max-width: 600px) {
+
+    .graphic-portfolio .graphic-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ========================================
+   Illustration 插畫作品圖片優化
+======================================== */
+
+.illustration-item .project-cover {
+    overflow: hidden;
+    height: auto;
+}
+
+.illustration-item .project-cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+/* 直式作品置中 */
+
+.illustration-portrait .project-cover img {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+
+
+
